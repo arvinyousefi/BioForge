@@ -13,4 +13,13 @@ def generate_strands(sequence):
     if any(base not in "ATCG" for base in sequence):
        raise ValueError("DNA sequence contains invalid characters")
    
-   
+    complement_map = {
+            "A": "T",
+            "T": "A",
+            "C": "G",
+            "G": "C"
+        }
+    complement_bases = []
+
+    for base in sequence:
+        complement_bases.append(complement_map[base])
