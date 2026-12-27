@@ -5,3 +5,5 @@ def generate_strands(sequence):
     """
     if not isinstance(sequence, str):
         raise TypeError("DNA sequence must be a string")
+    if not sequence:
+        raise ValueError("DNA sequence cannot be empty")
