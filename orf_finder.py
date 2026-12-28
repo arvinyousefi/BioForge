@@ -22,8 +22,19 @@ CODON_MAP = {
 def orf_finder_and_translator(dna_strands, CODON_MAP):
     result = list()
 
-    for name, sequence in dna_strands.items():
+    for strand, sequence in dna_strands.items():
         # Convert DNA to RNA
         rna = sequence.replace('T', 'U')
 
+        # Reading 3 frames
+        for index_of_frames in range(3):
+            # Check codons
+            for i in range(index_of_frames, len(rna) - 2, 3):
+                codon = rna[i:i + 3]
+
+                # Finding start codon
+                if codon != 'AUG':
+                    continue
+                start_pos = i
+                
     return result
