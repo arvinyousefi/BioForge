@@ -1,5 +1,3 @@
-import copy
-
 # RNA codon to amino acid (one-letter code)
 CODON_MAP = {
     'UUU': 'F', 'UUC': 'F', 'UUA': 'L', 'UUG': 'L',
@@ -21,9 +19,11 @@ CODON_MAP = {
 }
 
 
-def rna_maker(**DNA):
-    RNA = copy.deepcopy(DNA)
-    for key, strand in RNA.items():
-        RNA[key] = strand.replace('T', 'U')
-    return RNA
+def orf_finder_and_translator(dna_strands, CODON_MAP):
+    result = list()
 
+    for name, sequence in dna_strands.items():
+        # Convert DNA to RNA
+        rna = sequence.replace('T', 'U')
+
+    return result
