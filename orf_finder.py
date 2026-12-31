@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+import copy
+
+>>>>>>> 810314d (define a function to convert a DNA strand to an RNA strand)
 # RNA codon to amino acid (one-letter code)
 CODON_MAP = {
     'UUU': 'F', 'UUC': 'F', 'UUA': 'L', 'UUG': 'L',
