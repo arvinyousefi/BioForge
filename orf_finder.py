@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-=======
-import copy
-
->>>>>>> 810314d (define a function to convert a DNA strand to an RNA strand)
 # RNA codon to amino acid (one-letter code)
 CODON_MAP = {
     'UUU': 'F', 'UUC': 'F', 'UUA': 'L', 'UUG': 'L',
@@ -34,12 +29,29 @@ def orf_finder_and_translator(dna_strands, CODON_MAP):
         # Reading 3 frames
         for index_of_frames in range(3):
             # Check codons
-            for i in range(index_of_frames, len(rna) - 2, 3):
+            i = index_of_frames
+            while i <= len(rna) - 3:
                 codon = rna[i:i + 3]
 
                 # Finding start codon
                 if codon != 'AUG':
+                    i += 3
                     continue
                 start_pos = i
-                
+
+                # Finding stop codon and then translate codons before stop
+                protein_sequence = ''
+                for j in range(i, len(rna) - 2, 3):
+                    codon = rna[j:j + 3]
+                    
+                    if codon in {'UAA', 'UAG', 'UGA'}:
+                        i = j + 3
+                        break
+                    protein_sequence += CODON_MAP[codon]
+                else:
+                    break
+
+                # Add sequence, strand and start position to result list
+                result.append({'sequence': protein_sequence, 'strand': strand, 'start_pos': start_pos})
+
     return result
