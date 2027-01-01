@@ -1,11 +1,11 @@
 import sys
 
-from parse_validate import parse_fasta
-from strands import generate_strands
-from orf_finder import orf_finder_and_translator
-from weight import analyze_proteins
-from m_filter import filter_and_annotate
-from report import show_report
+from modules.parse_validate import parse_fasta
+from modules.strands import generate_strands
+from modules.orf_finder import orf_finder_and_translator
+from modules.weight import analyze_proteins
+from modules.m_filter import filter_and_annotate
+from modules.report import show_report
 from attachments.codon_map import CODON_MAP
 
 
